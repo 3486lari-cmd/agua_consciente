@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Água Consciente — calcule sua fatura</title>
+  <style>
+    :root{
+      --bg:#080710;
+      --card:#ffffff;
+      --accent1:#00d4ff;
+      --accent2:#7b61ff;
+      --glass:rgba(255,255,255,0.06);
+      --muted:#e6f0ff;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0; background:linear-gradient(180deg,#0b1220 0%, #071026 100%); color:var(--muted); -webkit-font-smoothing:antialiased}
+    .wrap{max-width:1100px;margin:24px auto;padding:18px}
+    /* Banner */
+    .banner{background:linear-gradient(135deg, rgba(0,212,255,0.12), rgba(123,97,255,0.10)); border-radius:14px; padding:26px; display:flex; gap:20px; align-items:center; box-shadow:0 10px 30px rgba(11,12,30,0.6); overflow:hidden; position:relative}
+    .banner .left{flex:1}
+    .headline{font-size:1.8rem;margin:0 0 8px;color:white; letter-spacing:0.2px}
+    .sub{margin:0;color:rgba(255,255,255,0.9)}
+    .cta{margin-top:12px;display:flex;gap:10px}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2)); border:0;color:#042; padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer; box-shadow:0 8px 18px rgba(123,97,255,0.12); transform:translateY(0); transition:transform .18s ease, box-shadow .18s ease}
+    .btn:active{transform:translateY(2px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.12); color:var(--muted); padding:10px 14px;border-radius:10px;cursor:pointer}
+    .banner .right{width:220px;height:140px; position:relative; display:flex; align-items:center; justify-content:center}
+    .drop{position:absolute; width:80px; height:80px; background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.14), rgba(255,255,255,0.02)); border-radius:50%; animation:float 6s ease-in-out infinite}
+    .drop2{width:60px;height:60px; right:10px; top:10px; animation-duration:5s; animation-delay:0.6s}
+    .drop3{width:40px;height:40px; right:40px; bottom:10px; animation-duration:7s; animation-delay:1s}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    /* Main grid */
+    .grid{display:grid;grid-template-columns:1fr 360px; gap:20px; margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:12px; padding:18px; box-shadow:0 8px 24px rgba(2,6,23,0.6);}
+    h2{margin:0 0 10px;color:var(--accent1)}
+    p.lead{color:rgba(230,240,255,0.9)}
+    img.mainimg{width:100%;border-radius:10px;margin-top:12px;border:1px solid rgba(255,255,255,0.04)}
+    ul{padding-left:18px}
+    .tipgrid{display:grid;grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+    .tip{background:rgba(255,255,255,0.02); padding:10px; border-radius:8px; font-size:0.95rem}
+    /* Calculator aside */
+    label{display:block;margin-top:10px;font-weight:700;color:var(--muted);font-size:0.95rem}
+    input, select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);margin-top:6px}
+    .result{margin-top:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    /* Quiz */
+    .quiz{margin-top:20px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    .question{margin-bottom:12px}
+    .answers button{display:block;width:100%;text-align:left;padding:10px;margin:8px 0;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted);cursor:pointer}
+    .answers button.correct{border-color:rgba(0,212,255,0.4);background:linear-gradient(90deg, rgba(0,212,255,0.06), rgba(123,97,255,0.02))}
+    .answers button.wrong{opacity:0.6}
+    .center{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+    footer{text-align:center;color:rgba(255,255,255,0.5);margin-top:24px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr} .banner{flex-direction:column; align-items:flex-start} .banner .right{width:100%;height:120px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner" role="banner" aria-label="Banner de conscientização">
+      <div class="left">
+        <h1 class="headline">Água Consciente — cada gota faz diferença</h1>
+        <p class="sub">Economize, reutilize e entenda sua fatura. Ação simples, impacto grande.</p>
+        <div class="cta">
+          <button class="btn" id="verCalculadora">Ver calculadora</button>
+          <button class="ghost" id="verQuiz">Fazer quiz rápido</button>
+        </div>
+      </div>
+      <div class="right" aria-hidden="true">
+        <div class="drop" style="left:10px; top:10px"></div>
+        <div class="drop drop2" style="right:10px; top:10px"></div>
+        <div class="drop drop3" style="right:30px; bottom:8px"></div>
+        <!-- local generated illustration -->
+        <img src="A_2D_digital_illustration_informational_webpage_in.png" alt="Ilustração uso consciente da água" style="width:160px;height:110px;object-fit:cover;border-radius:10px;box-shadow:0 8px 20px rgba(11,12,30,0.6)" />
+      </div>
+    </div>
+
+    <div class="grid" id="conteudo">
+      <section class="card" id="maincard">
+        <h2>Como calcular sua fatura</h2>
+        <p class="lead">Fórmula básica: <strong>valor consumo = consumo (m³) × tarifa (R$/m³)</strong>. Some o esgoto, tarifa fixa e impostos.</p>
+        <img class="mainimg" src="https://cdn.pixabay.com/photo/2017/03/01/20/01/sweeping-2113822_1280.jpg" alt="Pessoa varrendo em vez de usar mangueira" />
+        <div class="tipgrid" aria-hidden="false">
+          <div class="tip">
+            <h3 style="margin:0;color:var(--accent2)">Varrer ao invés de mangueira</h3>
+            <p class="small">Use vassoura para economizar dezenas de litros por limpeza exterior.</p>
+          </div>
+          <div class="tip">
+            <h3 style="margin:0;color:var(--accent2)">Reutilizar água de chuva</h3>
+            <p class="small">Colete água da chuva para regar plantas e limpar áreas externas.</p>
+          </div>
+        </div>
+
+        <h3 style="color:var(--accent1);margin-top:14px">Mais dicas práticas</h3>
+        <ul>
+          <li>Conserte vazamentos — um gotejamento contínuo pode desperdiçar mais de 100 litros por mês.</li>
+          <li>Instale arejadores nas torneiras e opte por descargas econômicas.</li>
+          <li>Use máquina de lavar e lava-louças somente com carga completa.</li>
+          <li>Reaproveite água da lavagem de alimentos para regar vasos (quando seguro).</li>
+        </ul>
+
+        <!-- Quiz -->
+        <div class="quiz" id="quiz">
+          <h3>Quiz rápido: teste seu conhecimento</h3>
+          <div id="qcontainer">
+            <!-- questões serão inseridas por JS -->
+          </div>
+          <div class="center">
+            <button class="btn" id="startQuiz">Começar quiz</button>
+            <button class="ghost" id="resetQuiz" style="display:none">Resetar</button>
+          </div>
+          <div id="qresult" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <aside class="card" id="aside">
+        <h2>Calculadora de fatura</h2>
+        <label for="consumo">Consumo (m³)</label>
+        <input id="consumo" type="number" min="0" step="0.1" value="15" aria-label="Consumo em metros cúbicos" />
+        <label for="tarifa">Tarifa por m³ (R$)</label>
+        <input id="tarifa" type="number" min="0" step="0.01" value="4.50" />
+        <label for="tarifaFixa">Tarifa fixa (R$)</label>
+        <input id="tarifaFixa" type="number" min="0" step="0.01" value="12.00" />
+        <label for="percentEsgoto">Percentual de esgoto (%)</label>
+        <input id="percentEsgoto" type="number" min="0" max="100" step="0.1" value="80" />
+        <label for="outros">Outros encargos (R$)</label>
+        <input id="outros" type="number" min="0" step="0.01" value="0.00" />
+        <label for="desconto">Desconto (R$)</label>
+        <input id="desconto" type="number" min="0" step="0.01" value="0.00" />
+        <button id="calcular">Calcular fatura</button>
+        <div id="saida" class="result" style="display:none" aria-live="polite"></div>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:14px 0" />
+        <h3 style="color:var(--accent2)">Ilustrações & recursos</h3>
+        <p style="font-size:0.9rem;color:rgba(255,255,255,0.7)">As ilustrações são educativas. Adapte imagens em ./ e substitua conforme necessário.</p>
+        <img src="https://cdn.pixabay.com/photo/2020/03/28/14/12/rainwater-4976379_1280.jpg" alt="Coleta de água da chuva" style="width:100%;border-radius:8px;margin-top:8px;border:1px solid rgba(255,255,255,0.04)" />
+      </aside>
+    </div>
+
+    <footer>
+      <p>© 2025 — Projeto educativo sobre o uso consciente da água.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll to calculator or quiz from banner
+    document.getElementById('verCalculadora').addEventListener('click', ()=>{
+      document.getElementById('aside').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('verQuiz').addEventListener('click', ()=>{
+      document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Calculator logic
+    function formatBR(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function calcular(){
+      const consumo=parseFloat(document.getElementById('consumo').value)||0;
+      const tarifa=parseFloat(document.getElementById('tarifa').value)||0;
+      const tarifaFixa=parseFloat(document.getElementById('tarifaFixa').value)||0;
+      const percentEsgoto=parseFloat(document.getElementById('percentEsgoto').value)||0;
+      const outros=parseFloat(document.getElementById('outros').value)||0;
+      const desconto=parseFloat(document.getElementById('desconto').value)||0;
+      const valorConsumo=consumo*tarifa;
+      const valorEsgoto=valorConsumo*(percentEsgoto/100);
+      const subtotal=valorConsumo+valorEsgoto+tarifaFixa+outros;
+      const total=Math.max(0,subtotal-desconto);
+      const s=document.getElementById('saida');
+      s.style.display='block';
+      s.innerHTML=`<strong>Total estimado:</strong> R$ ${formatBR(total)}<br><small>Consumo: ${consumo} m³ — Consumo R$ ${formatBR(valorConsumo)}</small>`;
+    }
+    document.getElementById('calcular').addEventListener('click', calcular);
+
+    // Quiz content (3 perguntas)
+    const quizData = [
+      {
+        q: 'Qual ação economiza mais água ao limpar calçadas?',
+        a: ['Usar mangueira por 5 minutos', 'Varrer com vassoura', 'Deixar a mangueira ligada em modo econômico'],
+        correct: 1
+      },
+      {
+        q: 'Água da chuva pode ser reutilizada para:',
+        a: ['Beber e cozinhar sem tratamento', 'Regar plantas e lavar pisos', 'Misturar com água da piscina sem tratamento'],
+        correct: 1
+      },
+      {
+        q: 'Qual prática reduz significativamente o consumo doméstico?',
+        a: ['Tomar banhos mais curtos', 'Lavar roupa mais vezes com menos carga', 'Usar chuveiro mais quente'],
+        correct: 0
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    const qcontainer = document.getElementById('qcontainer');
+    const startBtn = document.getElementById('startQuiz');
+    const resetBtn = document.getElementById('resetQuiz');
+    const qresult = document.getElementById('qresult');
+
+    function showQuestion(index){
+      const item = quizData[index];
+      qcontainer.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'question';
+      const h = document.createElement('h4');
+      h.textContent = `Pergunta ${index+1}: ${item.q}`;
+      div.appendChild(h);
+      const ans = document.createElement('div');
+      ans.className = 'answers';
+      item.a.forEach((text, i)=>{
+        const btn = document.createElement('button');
+        btn.textContent = text;
+        btn.addEventListener('click', ()=>{ selectAnswer(i, item.correct, btn); });
+        ans.appendChild(btn);
+      });
+      div.appendChild(ans);
+      qcontainer.appendChild(div);
+    }
+
+    function selectAnswer(selected, correct, btn){
+      const buttons = qcontainer.querySelectorAll('button');
+      buttons.forEach(b=>b.disabled = true);
+      if(selected === correct){
+        score++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        // highlight correct
+        buttons.forEach(b=>{
+          if(b.textContent === quizData[currentIndex].a[correct]) b.classList.add('correct');
+        });
+      }
+      // next question or finish
+      setTimeout(()=>{
+        currentIndex++;
+        if(currentIndex < quizData.length){
+          showQuestion(currentIndex);
+        } else {
+          finishQuiz();
+        }
+      }, 700);
+    }
+
+    function startQuiz(){
+      currentIndex = 0;
+      score = 0;
+      qresult.innerHTML = '';
+      startBtn.style.display = 'none';
+      resetBtn.style.display = 'inline-block';
+      showQuestion(0);
+    }
+
+    function finishQuiz(){
+      qcontainer.innerHTML = '';
+      qresult.innerHTML = `<strong>Você acertou ${score} de ${quizData.length}.</strong><p style="margin-top:6px">Dica: pequenas mudanças no dia a dia somam muita água economizada ao longo do ano.</p>`;
+      resetBtn.style.display = 'inline-block';
+    }
+
+    function resetQuiz(){
+      currentIndex = 0;
+      score = 0;
+      qcontainer.innerHTML = '';
+      qresult.innerHTML = '';
+      startBtn.style.display = 'inline-block';
+      resetBtn.style.display = 'none';
+    }
+
+    startBtn.addEventListener('click', startQuiz);
+    resetBtn.addEventListener('click', resetQuiz);
+
+  </script>
+</body>
+</html>
